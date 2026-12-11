@@ -20,13 +20,11 @@ function createTags(input) {
     tagsEl.innerHTML = '';
 
     tags.forEach(tag => {
-        tagsEl.innerHTML +=`<span class="tag">${tag}</span>`
-
-        // Another Way of Doing this 
-        // const tagEL = document.createElement("span");
-        // tagEL.classList.add("tag");
-        // tagEL.innerText = tag;
-        // tagsEl.appendChild(tagEL);
+        // innerText, not innerHTML: typed text must not be parsed as HTML
+        const tagEL = document.createElement("span");
+        tagEL.classList.add("tag");
+        tagEL.innerText = tag;
+        tagsEl.appendChild(tagEL);
     })
 }
 
