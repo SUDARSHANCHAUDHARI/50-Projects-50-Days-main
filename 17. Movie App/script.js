@@ -3,7 +3,11 @@ const API_URL = "https://api.themoviedb.org/3/discover/movie?sort_by=popularity.
 
 const IMG_PATH = "https://image.tmdb.org/t/p/w1280";
 
-const SEARCH_API = "https://api.themoviedb.org/3/search/movie?api_key=" + API_KEY + "&query='";
+const SEARCH_API = "https://api.themoviedb.org/3/search/movie?api_key=" + API_KEY + "&query=";
+
+// TMDB titles/overviews are community-edited; escape before building HTML
+const escapeHTML = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const form = document.getElementById("form");
 const search = document.getElementById("search");
@@ -26,14 +30,14 @@ function showMovies(movies) {
         const movieEl = document.createElement("div");
         movieEl.classList.add("movie");
         movieEl.innerHTML = `
-            <img src="${IMG_PATH + poster_path}">
+            <img src="${escapeHTML(IMG_PATH + poster_path)}">
             <div class="movie-info">
-                <h3>${title}</h3>
-                <span class="${getClassByRate(vote_average)}">${vote_average}</span>
+                <h3>${escapeHTML(title)}</h3>
+                <span class="${getClassByRate(vote_average)}">${escapeHTML(vote_average)}</span>
             </div>
             <div class="overview">
                 <h3>Overview</h3>
-                ${overview}
+                ${escapeHTML(overview)}
             </div>
         `;
         main.appendChild(movieEl);
@@ -55,7 +59,7 @@ form.addEventListener("submit", (e) => {
     const searchTerm = search.value;
 
     if (searchTerm && searchTerm !== "") {
-        getMovies(SEARCH_API + searchTerm + "'");
+        getMovies(SEARCH_API + encodeURIComponent(searchTerm));
         search.value = "";
     } else {
         window.location.reload();

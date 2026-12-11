@@ -4,13 +4,17 @@ const form = document.getElementById("form");
 const search = document.getElementById("search");
 const main = document.getElementById("main");
 
+// GitHub profile fields are user-controlled; escape before building HTML
+const escapeHTML = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 async function getUser(username) {
     try {
         const { data } = await axios(APIURL + username);
         createUserCard(data);
         getRepos(username);
     } catch (err) {
-        if (err.response.status === 404) {
+        if (err.response && err.response.status === 404) {
             createErrorCard("No Profile with this Username :(");
         }
     }
@@ -29,15 +33,15 @@ function createUserCard(user) {
     const { name, avatar_url, bio, followers, following, public_repos } = user;
     const cardHTML = `<div class="card">
         <div>
-            <img src="${avatar_url}" alt="${name}" class="avatar"/>
+            <img src="${escapeHTML(avatar_url)}" alt="${escapeHTML(name)}" class="avatar"/>
         </div>
         <div class="user-info">
-            <h2>${name}</h2>
-            <p>${bio}</p>
+            <h2>${escapeHTML(name)}</h2>
+            <p>${escapeHTML(bio)}</p>
             <ul>
-                <li>${followers} <strong>Followers</strong></li>
-                <li>${following} <strong>Following</strong></li>
-                <li>${public_repos} <strong>Repos</strong></li>
+                <li>${escapeHTML(followers)} <strong>Followers</strong></li>
+                <li>${escapeHTML(following)} <strong>Following</strong></li>
+                <li>${escapeHTML(public_repos)} <strong>Repos</strong></li>
             </ul>
 
             <div id="repos"></div>
