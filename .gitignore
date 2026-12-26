@@ -8,6 +8,7 @@ graphify-out/
 !.env.example
 *.key
 secrets.json
+17. Movie App/config.js
 
 # local AI task notes
 CLAUDE_TASKS.md
