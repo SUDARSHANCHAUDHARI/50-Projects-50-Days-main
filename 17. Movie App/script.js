@@ -1,4 +1,5 @@
-const API_KEY = "37153a486788dafbb90b90b4ed4ae4a1";
+// Set in config.js, which is not committed. See config.example.js.
+const API_KEY = window.TMDB_API_KEY;
 const API_URL = "https://api.themoviedb.org/3/discover/movie?sort_by=popularity.desc&page=1&api_key=" + API_KEY;
 
 const IMG_PATH = "https://image.tmdb.org/t/p/w1280";
@@ -16,6 +17,11 @@ const movie = document.getElementById("main");
 getMovies(API_URL);
 
 async function getMovies(url) {
+    if (!API_KEY) {
+        movie.textContent = "Add your TMDB API key: copy config.example.js to config.js.";
+        return;
+    }
+
     const res = await fetch(url);
     const data = await res.json();
 
